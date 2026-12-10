@@ -5,7 +5,7 @@ from __future__ import annotations
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
 from homeassistant.const import PERCENTAGE, UnitOfTemperature
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .coordinator import KrabbenConfigEntry
 from .entity import KrabbenEntity
@@ -35,7 +35,7 @@ DETAIL_ATTRIBUTES = (
 
 
 async def async_setup_entry(
-    hass: HomeAssistant, entry: KrabbenConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback
+    hass: HomeAssistant, entry: KrabbenConfigEntry, async_add_entities: AddEntitiesCallback
 ) -> None:
     c = entry.runtime_data
     async_add_entities([FrostSensor(c), ProbabilitySensor(c), GlassTemperatureSensor(c)])
