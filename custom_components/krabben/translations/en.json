@@ -7,7 +7,7 @@
         "data": {
           "name": "Name",
           "api_key": "Infoplaza Platform API key",
-          "location": "Parking location",
+          "location_source": "Location",
           "site": "Parking spot",
           "park_from": "Car parked from",
           "depart": "Departure next morning",
@@ -17,6 +17,8 @@
           "threshold": "Chance needed for a notification"
         },
         "data_description": {
+          "api_key": "[Create an API key]({api_key_url}) on the Infoplaza Platform.",
+          "location_source": "On the next screen, pick a zone, device tracker or person, or enter coordinates yourself.",
           "name": "Use a separate entry per car, e.g. \"Krabben Golf\".",
           "site": "Shelter reduces how much the windscreen cools down at night.",
           "notify_service": "Leave empty to only use the sensors.",
@@ -29,12 +31,31 @@
         "description": "The Infoplaza Platform rejected the API key. Enter a valid key.",
         "data": {
           "api_key": "Infoplaza Platform API key"
+        },
+        "data_description": {
+          "api_key": "[Create an API key]({api_key_url}) on the Infoplaza Platform."
+        }
+      },
+      "location_entity": {
+        "title": "Location from Home Assistant",
+        "description": "The forecast uses this entity's position at every refresh. With a tracker in the car, it follows where the car is parked.",
+        "data": {
+          "location_entity": "Zone, tracker or person"
+        }
+      },
+      "location_custom": {
+        "title": "Custom coordinates",
+        "description": "[View the saved spot on OpenStreetMap]({osm_url}). Right-click your parking spot there and choose 'Show address' to see its coordinates.",
+        "data": {
+          "latitude": "Latitude",
+          "longitude": "Longitude"
         }
       }
     },
     "error": {
       "invalid_auth": "The API key was rejected.",
-      "cannot_connect": "Could not reach the Infoplaza Platform."
+      "cannot_connect": "Could not reach the Infoplaza Platform.",
+      "no_coordinates": "This entity has no coordinates right now."
     },
     "abort": {
       "reauth_successful": "The API key was updated."
@@ -46,7 +67,7 @@
         "title": "Krabben settings",
         "data": {
           "api_key": "Infoplaza Platform API key",
-          "location": "Parking location",
+          "location_source": "Location",
           "site": "Parking spot",
           "park_from": "Car parked from",
           "depart": "Departure next morning",
@@ -56,19 +77,43 @@
           "threshold": "Chance needed for a notification"
         },
         "data_description": {
+          "api_key": "[Create an API key]({api_key_url}) on the Infoplaza Platform.",
+          "location_source": "On the next screen, pick a zone, device tracker or person, or enter coordinates yourself.",
           "site": "Shelter reduces how much the windscreen cools down at night.",
           "notify_service": "Leave empty to only use the sensors.",
           "notify_earliest": "The forecast is refreshed hourly between the earliest and latest time. At most one notification per day.",
           "threshold": "Light frost or worse with at least this chance gives a notification. Snow always does."
         }
+      },
+      "location_entity": {
+        "title": "Location from Home Assistant",
+        "description": "The forecast uses this entity's position at every refresh. With a tracker in the car, it follows where the car is parked.",
+        "data": {
+          "location_entity": "Zone, tracker or person"
+        }
+      },
+      "location_custom": {
+        "title": "Custom coordinates",
+        "description": "[View the saved spot on OpenStreetMap]({osm_url}). Right-click your parking spot there and choose 'Show address' to see its coordinates.",
+        "data": {
+          "latitude": "Latitude",
+          "longitude": "Longitude"
+        }
       }
     },
     "error": {
       "invalid_auth": "The API key was rejected.",
-      "cannot_connect": "Could not reach the Infoplaza Platform."
+      "cannot_connect": "Could not reach the Infoplaza Platform.",
+      "no_coordinates": "This entity has no coordinates right now."
     }
   },
   "selector": {
+    "location_source": {
+      "options": {
+        "entity": "Home Assistant location (zone, tracker or person)",
+        "custom": "Custom coordinates"
+      }
+    },
     "site": {
       "options": {
         "open": "Open spot",

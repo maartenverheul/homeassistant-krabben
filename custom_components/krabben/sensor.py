@@ -24,6 +24,8 @@ DETAIL_ATTRIBUTES = (
     "reasons",
     "flags",
     "site",
+    "latitude",
+    "longitude",
     "window_start",
     "window_end",
     "hours",

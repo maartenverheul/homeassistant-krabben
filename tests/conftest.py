@@ -16,7 +16,9 @@ NOW = "2026-12-10T15:00:00+00:00"  # 16:00 in Amsterdam
 
 OPTIONS = {
     "api_key": "test-key",
-    "location": {"latitude": 52.09, "longitude": 5.12},
+    "location_source": "custom",
+    "latitude": 52.09,
+    "longitude": 5.12,
     "site": "open",
     "park_from": "18:00:00",
     "depart": "08:00:00",

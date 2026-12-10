@@ -125,3 +125,33 @@ async def test_without_notify_target(hass: HomeAssistant, mock_fetch) -> None:
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
     assert hass.states.get(_entity(hass, entry, "protect")).state == "on"
+
+
+async def test_follows_tracker_position(hass: HomeAssistant, mock_fetch, freezer) -> None:
+    hass.states.async_set("device_tracker.car", "home", {"latitude": 51.5, "longitude": 4.4})
+    entry = await _setup(hass, location_source="entity", location_entity="device_tracker.car")
+    assert mock_fetch.call_args.args[1:3] == (51.5, 4.4)
+
+    hass.states.async_set("device_tracker.car", "work", {"latitude": 52.0, "longitude": 5.0})
+    freezer.tick(timedelta(hours=1))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
+    assert mock_fetch.call_args.args[1:3] == (52.0, 5.0)
+    assert hass.states.get(_entity(hass, entry, "frost")).attributes["latitude"] == 52.0
+
+
+async def test_tracker_without_position_retries_setup(hass: HomeAssistant, mock_fetch) -> None:
+    from homeassistant.config_entries import ConfigEntryState
+
+    hass.states.async_set("device_tracker.car", "unknown")
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="Krabben",
+        data={},
+        options={**OPTIONS, "location_source": "entity", "location_entity": "device_tracker.car"},
+    )
+    entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert entry.state is ConfigEntryState.SETUP_RETRY
+    mock_fetch.assert_not_called()

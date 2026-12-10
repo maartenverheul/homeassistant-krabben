@@ -53,7 +53,7 @@ The frost model is ported from the KrabCast app.
 | --- | --- | --- |
 | Name | Krabben | Becomes the device name and the start of the entity IDs. Add one entry per car if you have several. |
 | API key | | Your Infoplaza Platform key. It is checked right away. |
-| Parking location | your home | Where the car is parked overnight |
+| Parking latitude / longitude | your home | Where the car is parked overnight. The link under the field shows the saved spot on OpenStreetMap. |
 | Parking spot | Open spot | Open spot, street (partly sheltered), under a tree, carport, or garage (never freezes) |
 | Car parked from | 18:00 | Start of the period the model looks at |
 | Departure next morning | 08:00 | End of that period |

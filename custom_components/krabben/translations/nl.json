@@ -7,7 +7,7 @@
         "data": {
           "name": "Naam",
           "api_key": "Infoplaza Platform API-sleutel",
-          "location": "Parkeerlocatie",
+          "location_source": "Locatie",
           "site": "Parkeerplek",
           "park_from": "Auto geparkeerd vanaf",
           "depart": "Vertrek volgende ochtend",
@@ -17,6 +17,8 @@
           "threshold": "Benodigde kans voor een melding"
         },
         "data_description": {
+          "api_key": "[Maak een API-sleutel aan]({api_key_url}) op het Infoplaza Platform.",
+          "location_source": "Kies op het volgende scherm een zone, apparaat-tracker of persoon, of vul zelf coördinaten in.",
           "name": "Maak per auto een aparte vermelding, bijvoorbeeld \"Krabben Golf\".",
           "site": "Beschutting zorgt dat de voorruit 's nachts minder afkoelt.",
           "notify_service": "Laat leeg om alleen de sensoren te gebruiken.",
@@ -29,12 +31,31 @@
         "description": "Het Infoplaza Platform heeft de API-sleutel geweigerd. Vul een geldige sleutel in.",
         "data": {
           "api_key": "Infoplaza Platform API-sleutel"
+        },
+        "data_description": {
+          "api_key": "[Maak een API-sleutel aan]({api_key_url}) op het Infoplaza Platform."
+        }
+      },
+      "location_entity": {
+        "title": "Locatie uit Home Assistant",
+        "description": "De verwachting gebruikt de positie van deze entiteit bij elke verversing. Met een tracker in de auto volgt hij dus waar de auto staat.",
+        "data": {
+          "location_entity": "Zone, tracker of persoon"
+        }
+      },
+      "location_custom": {
+        "title": "Eigen coördinaten",
+        "description": "[Bekijk de opgeslagen plek op OpenStreetMap]({osm_url}). Klik daar met rechts op je parkeerplek en kies 'Toon adres' om de coördinaten te zien.",
+        "data": {
+          "latitude": "Breedtegraad",
+          "longitude": "Lengtegraad"
         }
       }
     },
     "error": {
       "invalid_auth": "De API-sleutel is geweigerd.",
-      "cannot_connect": "Kan het Infoplaza Platform niet bereiken."
+      "cannot_connect": "Kan het Infoplaza Platform niet bereiken.",
+      "no_coordinates": "Deze entiteit heeft nu geen coördinaten."
     },
     "abort": {
       "reauth_successful": "De API-sleutel is bijgewerkt."
@@ -46,7 +67,7 @@
         "title": "Krabben-instellingen",
         "data": {
           "api_key": "Infoplaza Platform API-sleutel",
-          "location": "Parkeerlocatie",
+          "location_source": "Locatie",
           "site": "Parkeerplek",
           "park_from": "Auto geparkeerd vanaf",
           "depart": "Vertrek volgende ochtend",
@@ -56,19 +77,43 @@
           "threshold": "Benodigde kans voor een melding"
         },
         "data_description": {
+          "api_key": "[Maak een API-sleutel aan]({api_key_url}) op het Infoplaza Platform.",
+          "location_source": "Kies op het volgende scherm een zone, apparaat-tracker of persoon, of vul zelf coördinaten in.",
           "site": "Beschutting zorgt dat de voorruit 's nachts minder afkoelt.",
           "notify_service": "Laat leeg om alleen de sensoren te gebruiken.",
           "notify_earliest": "Tussen de vroegste en laatste tijd wordt de verwachting elk uur ververst. Maximaal één melding per dag.",
           "threshold": "Lichte rijp of erger met minstens deze kans geeft een melding. Sneeuw altijd."
         }
+      },
+      "location_entity": {
+        "title": "Locatie uit Home Assistant",
+        "description": "De verwachting gebruikt de positie van deze entiteit bij elke verversing. Met een tracker in de auto volgt hij dus waar de auto staat.",
+        "data": {
+          "location_entity": "Zone, tracker of persoon"
+        }
+      },
+      "location_custom": {
+        "title": "Eigen coördinaten",
+        "description": "[Bekijk de opgeslagen plek op OpenStreetMap]({osm_url}). Klik daar met rechts op je parkeerplek en kies 'Toon adres' om de coördinaten te zien.",
+        "data": {
+          "latitude": "Breedtegraad",
+          "longitude": "Lengtegraad"
+        }
       }
     },
     "error": {
       "invalid_auth": "De API-sleutel is geweigerd.",
-      "cannot_connect": "Kan het Infoplaza Platform niet bereiken."
+      "cannot_connect": "Kan het Infoplaza Platform niet bereiken.",
+      "no_coordinates": "Deze entiteit heeft nu geen coördinaten."
     }
   },
   "selector": {
+    "location_source": {
+      "options": {
+        "entity": "Home Assistant-locatie (zone, tracker of persoon)",
+        "custom": "Eigen coördinaten"
+      }
+    },
     "site": {
       "options": {
         "open": "Open plek",
