@@ -1,0 +1,14 @@
+{
+  "domain": "krabben",
+  "name": "Krabben",
+  "codeowners": [
+    "@maartenverheul"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/maartenverheul/homeassistant-krabben",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/maartenverheul/homeassistant-krabben/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

@@ -1,0 +1,107 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Krabben",
+        "description": "Get a notification when your windscreen will freeze tonight, so you can put a screen on the car.",
+        "data": {
+          "name": "Name",
+          "api_key": "Infoplaza Platform API key",
+          "location": "Parking location",
+          "site": "Parking spot",
+          "park_from": "Car parked from",
+          "depart": "Departure next morning",
+          "notify_service": "Send notification to",
+          "notify_earliest": "Earliest notification",
+          "notify_latest": "Latest notification",
+          "threshold": "Chance needed for a notification"
+        },
+        "data_description": {
+          "name": "Use a separate entry per car, e.g. \"Krabben Golf\".",
+          "site": "Shelter reduces how much the windscreen cools down at night.",
+          "notify_service": "Leave empty to only use the sensors.",
+          "notify_earliest": "The forecast is refreshed hourly between the earliest and latest time. At most one notification per day.",
+          "threshold": "Light frost or worse with at least this chance gives a notification. Snow always does."
+        }
+      },
+      "reauth_confirm": {
+        "title": "New API key",
+        "description": "The Infoplaza Platform rejected the API key. Enter a valid key.",
+        "data": {
+          "api_key": "Infoplaza Platform API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The API key was rejected.",
+      "cannot_connect": "Could not reach the Infoplaza Platform."
+    },
+    "abort": {
+      "reauth_successful": "The API key was updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Krabben settings",
+        "data": {
+          "api_key": "Infoplaza Platform API key",
+          "location": "Parking location",
+          "site": "Parking spot",
+          "park_from": "Car parked from",
+          "depart": "Departure next morning",
+          "notify_service": "Send notification to",
+          "notify_earliest": "Earliest notification",
+          "notify_latest": "Latest notification",
+          "threshold": "Chance needed for a notification"
+        },
+        "data_description": {
+          "site": "Shelter reduces how much the windscreen cools down at night.",
+          "notify_service": "Leave empty to only use the sensors.",
+          "notify_earliest": "The forecast is refreshed hourly between the earliest and latest time. At most one notification per day.",
+          "threshold": "Light frost or worse with at least this chance gives a notification. Snow always does."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The API key was rejected.",
+      "cannot_connect": "Could not reach the Infoplaza Platform."
+    }
+  },
+  "selector": {
+    "site": {
+      "options": {
+        "open": "Open spot",
+        "street": "Street (partly sheltered)",
+        "tree": "Under a tree",
+        "carport": "Carport",
+        "garage": "Garage"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "frost": {
+        "name": "Frost tonight",
+        "state": {
+          "geen": "None",
+          "waas": "Haze",
+          "lichte_rijp": "Light frost",
+          "stevige_rijp": "Solid frost",
+          "dik_ijs": "Thick ice"
+        }
+      },
+      "probability": {
+        "name": "Frost probability"
+      },
+      "glass_min": {
+        "name": "Lowest windscreen temperature"
+      }
+    },
+    "binary_sensor": {
+      "protect": {
+        "name": "Cover windscreen"
+      }
+    }
+  }
+}

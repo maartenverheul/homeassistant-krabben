@@ -1,0 +1,107 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Krabben",
+        "description": "Krijg een melding als je voorruit vannacht bevriest, zodat je een scherm op de auto kunt leggen.",
+        "data": {
+          "name": "Naam",
+          "api_key": "Infoplaza Platform API-sleutel",
+          "location": "Parkeerlocatie",
+          "site": "Parkeerplek",
+          "park_from": "Auto geparkeerd vanaf",
+          "depart": "Vertrek volgende ochtend",
+          "notify_service": "Melding sturen naar",
+          "notify_earliest": "Vroegste melding",
+          "notify_latest": "Laatste melding",
+          "threshold": "Benodigde kans voor een melding"
+        },
+        "data_description": {
+          "name": "Maak per auto een aparte vermelding, bijvoorbeeld \"Krabben Golf\".",
+          "site": "Beschutting zorgt dat de voorruit 's nachts minder afkoelt.",
+          "notify_service": "Laat leeg om alleen de sensoren te gebruiken.",
+          "notify_earliest": "Tussen de vroegste en laatste tijd wordt de verwachting elk uur ververst. Maximaal één melding per dag.",
+          "threshold": "Lichte rijp of erger met minstens deze kans geeft een melding. Sneeuw altijd."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nieuwe API-sleutel",
+        "description": "Het Infoplaza Platform heeft de API-sleutel geweigerd. Vul een geldige sleutel in.",
+        "data": {
+          "api_key": "Infoplaza Platform API-sleutel"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "De API-sleutel is geweigerd.",
+      "cannot_connect": "Kan het Infoplaza Platform niet bereiken."
+    },
+    "abort": {
+      "reauth_successful": "De API-sleutel is bijgewerkt."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Krabben-instellingen",
+        "data": {
+          "api_key": "Infoplaza Platform API-sleutel",
+          "location": "Parkeerlocatie",
+          "site": "Parkeerplek",
+          "park_from": "Auto geparkeerd vanaf",
+          "depart": "Vertrek volgende ochtend",
+          "notify_service": "Melding sturen naar",
+          "notify_earliest": "Vroegste melding",
+          "notify_latest": "Laatste melding",
+          "threshold": "Benodigde kans voor een melding"
+        },
+        "data_description": {
+          "site": "Beschutting zorgt dat de voorruit 's nachts minder afkoelt.",
+          "notify_service": "Laat leeg om alleen de sensoren te gebruiken.",
+          "notify_earliest": "Tussen de vroegste en laatste tijd wordt de verwachting elk uur ververst. Maximaal één melding per dag.",
+          "threshold": "Lichte rijp of erger met minstens deze kans geeft een melding. Sneeuw altijd."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "De API-sleutel is geweigerd.",
+      "cannot_connect": "Kan het Infoplaza Platform niet bereiken."
+    }
+  },
+  "selector": {
+    "site": {
+      "options": {
+        "open": "Open plek",
+        "street": "Straat (deels beschut)",
+        "tree": "Onder een boom",
+        "carport": "Carport",
+        "garage": "Garage"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "frost": {
+        "name": "Rijp vannacht",
+        "state": {
+          "geen": "Geen",
+          "waas": "Waas",
+          "lichte_rijp": "Lichte rijp",
+          "stevige_rijp": "Stevige rijp",
+          "dik_ijs": "Dik ijs"
+        }
+      },
+      "probability": {
+        "name": "Kans op rijp"
+      },
+      "glass_min": {
+        "name": "Laagste ruittemperatuur"
+      }
+    },
+    "binary_sensor": {
+      "protect": {
+        "name": "Voorruit afdekken"
+      }
+    }
+  }
+}
