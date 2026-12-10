@@ -92,6 +92,7 @@ You can also use `binary_sensor.krabben_cover_windscreen` in your own automation
 | `custom_components/krabben/coordinator.py` | Fetching, refresh window and the notification |
 | `custom_components/krabben/config_flow.py` | Setup and options screens |
 | `tools/krabben_cli.py` | Runs the model from the command line |
+| `custom_components/krabben/brand/` | Integration icon (light and dark, 256 and 512 px). Regenerate with `python tools/make_icon.py custom_components/krabben/brand` (needs Pillow). |
 
 To test the model without Home Assistant:
 
