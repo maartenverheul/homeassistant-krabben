@@ -4,7 +4,7 @@ A Home Assistant integration that checks whether your windscreen will freeze dur
 
 ## How it works
 
-The forecast comes from the Infoplaza Platform [`v1/weather/forecast`](https://platform.infoplaza.com/reference/v1-weather-forecast) endpoint, which gives hourly temperature, dew point, wind, cloud cover, precipitation, visibility and solar radiation. Each call costs 1 credit.
+The forecast comes from the [Weeronline integration](https://github.com/infoplaza/weeronline-ha), which already fetches the Infoplaza Platform [`v1/weather/forecast`](https://platform.infoplaza.com/reference/v1-weather-forecast) endpoint with hourly temperature, dew point, wind, cloud cover, precipitation, visibility and solar radiation. Krabben reuses that forecast and the Weeronline location, so it makes no API calls and spends no credits of its own.
 
 The frost model is ported from the KrabCast app.
 
@@ -23,15 +23,17 @@ The frost model is ported from the KrabCast app.
 
 ### Refreshing and notifications
 
-- Between the earliest and latest notification time, the integration refreshes the forecast every hour, and once right when the window opens. Outside the window it keeps the last result, so it doesn't spend API credits.
-- The first refresh inside the window that says the screen is needed sends the notification. Later refreshes that day stay silent, also after a restart.
+- The model runs again every time Weeronline refreshes its forecast (every 30 minutes, hourly at night), and once right when the notification window opens.
+- The first run inside the window that says the screen is needed sends the notification. Later runs that day stay silent, also after a restart.
 
 ## Requirements
 
 - Home Assistant 2025.2 or newer
-- An Infoplaza Platform API key
+- The [Weeronline integration](https://github.com/infoplaza/weeronline-ha), set up with the location where the car is parked
 
 ## Installation
+
+Install and set up the Weeronline integration first. Krabben won't load without it.
 
 ### Option A: HACS
 
@@ -52,8 +54,7 @@ The frost model is ported from the KrabCast app.
 | Field | Default | Meaning |
 | --- | --- | --- |
 | Name | Krabben | Becomes the device name and the start of the entity IDs. Add one entry per car if you have several. |
-| API key | | Your Infoplaza Platform key. It is checked right away. |
-| Parking latitude / longitude | your home | Where the car is parked overnight. The link under the field shows the saved spot on OpenStreetMap. |
+| Weeronline location | the first one | The Weeronline entry whose forecast is used. Its location should be where the car is parked overnight. |
 | Parking spot | Open spot | Open spot, street (partly sheltered), under a tree, carport, or garage (never freezes) |
 | Car parked from | 18:00 | Start of the period the model looks at |
 | Departure next morning | 08:00 | End of that period |
@@ -81,7 +82,8 @@ You can also use `binary_sensor.krabben_cover_windscreen` in your own automation
 | Symptom | Fix |
 | --- | --- |
 | "Krabben" doesn't appear under Add integration | Check that the folder is at `/config/custom_components/krabben`, with `manifest.json` directly inside it. Restart, and refresh the browser page. |
-| "The API key was rejected" | Check the key. If the key stops working later, Home Assistant shows a "Reconfigure" prompt where you can enter a new one. |
+| "Set up the Weeronline integration first" | Add the Weeronline integration, then add Krabben again. |
+| Krabben doesn't update | Check the Weeronline integration: API key problems and rate limits show up there. |
 | No notification | Check that "Send notification to" is set and the time is inside the notification window. The `last_notified` attribute of the frost sensor shows when the last one was sent. To test your phone, run `notify.mobile_app_...` with a message from Developer tools → Actions. |
 
 ## Development
@@ -89,7 +91,7 @@ You can also use `binary_sensor.krabben_cover_windscreen` in your own automation
 | Path | Purpose |
 | --- | --- |
 | `custom_components/krabben/model.py` | The frost model. Pure Python without Home Assistant imports. |
-| `custom_components/krabben/coordinator.py` | Fetching, refresh window and the notification |
+| `custom_components/krabben/coordinator.py` | Runs the model on the Weeronline forecast, and the notification |
 | `custom_components/krabben/config_flow.py` | Setup and options screens |
 | `tools/krabben_cli.py` | Runs the model from the command line |
 | `custom_components/krabben/brand/` | Integration icon (light and dark, 256 and 512 px). Regenerate with `python tools/make_icon.py custom_components/krabben/brand` (needs Pillow). |

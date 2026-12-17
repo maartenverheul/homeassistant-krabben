@@ -1,21 +1,19 @@
-"""Fetches the forecast, runs the frost model and sends the daily notification."""
+"""Runs the frost model on the Weeronline forecast and sends the daily notification."""
 
 from __future__ import annotations
 
 from datetime import datetime, time
 import logging
+from typing import Any
 
-from homeassistant.config_entries import ConfigEntry
+from homeassistant.config_entries import ConfigEntry, ConfigEntryState
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import ConfigEntryAuthFailed
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.exceptions import ConfigEntryError, ConfigEntryNotReady
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
-from .api import ApiError, InvalidAuth, fetch_forecast
 from .const import (
-    CONF_API_KEY,
     CONF_DEPART,
     CONF_NOTIFY_EARLIEST,
     CONF_NOTIFY_LATEST,
@@ -23,11 +21,11 @@ from .const import (
     CONF_PARK_FROM,
     CONF_SITE,
     CONF_THRESHOLD,
+    CONF_WEERONLINE_ENTRY,
     DOMAIN,
     NOTIFY_TITLE,
-    UPDATE_INTERVAL,
+    WEERONLINE_DOMAIN,
 )
-from .location import resolve_location
 from .model import analyse
 
 _LOGGER = logging.getLogger(__name__)
@@ -42,15 +40,27 @@ def in_window(now: time, earliest: time, latest: time) -> bool:
     return now >= earliest or now < latest
 
 
+def weeronline_entry(hass: HomeAssistant, entry: KrabbenConfigEntry) -> ConfigEntry:
+    """The loaded Weeronline entry whose forecast this entry uses."""
+    source = hass.config_entries.async_get_entry(entry.options[CONF_WEERONLINE_ENTRY])
+    if source is None or source.domain != WEERONLINE_DOMAIN:
+        raise ConfigEntryError("The Weeronline location this entry uses was removed")
+    if source.state is not ConfigEntryState.LOADED:
+        raise ConfigEntryNotReady(f"Weeronline location {source.title} is not loaded yet")
+    return source
+
+
 class KrabbenCoordinator(DataUpdateCoordinator[dict]):
-    """Hourly refresh inside the notification window, one notification per day."""
+    """Re-runs the model when Weeronline has a new forecast; one notification per day."""
 
     config_entry: KrabbenConfigEntry
 
-    def __init__(self, hass: HomeAssistant, entry: KrabbenConfigEntry) -> None:
-        super().__init__(hass, _LOGGER, config_entry=entry, name=DOMAIN, update_interval=UPDATE_INTERVAL)
+    def __init__(
+        self, hass: HomeAssistant, entry: KrabbenConfigEntry, forecast: DataUpdateCoordinator[dict[str, Any]]
+    ) -> None:
+        super().__init__(hass, _LOGGER, config_entry=entry, name=DOMAIN)
         opts = entry.options
-        self.api_key: str = opts[CONF_API_KEY]
+        self.forecast = forecast
         self.site: str = opts[CONF_SITE]
         self.park_from = dt_util.parse_time(opts[CONF_PARK_FROM])
         self.depart = dt_util.parse_time(opts[CONF_DEPART])
@@ -66,27 +76,14 @@ class KrabbenCoordinator(DataUpdateCoordinator[dict]):
         self.last_notified = stored.get("last_notified")
 
     async def _async_update_data(self) -> dict:
+        forecast = self.forecast.data
+        if forecast is None:
+            raise UpdateFailed("Weeronline has no forecast yet")
+
         now = dt_util.now()
-        # Outside the window, keep the last result to save API credits (first run always fetches).
-        if self.data is not None and not in_window(now.time(), self.notify_earliest, self.notify_latest):
-            return self.data
-
-        location = resolve_location(self.hass, self.config_entry.options)
-        if location is None:
-            raise UpdateFailed("The location entity has no coordinates right now")
-        latitude, longitude = location
-
-        session = async_get_clientsession(self.hass)
-        try:
-            forecast = await fetch_forecast(session, latitude, longitude, self.api_key)
-        except InvalidAuth as err:
-            raise ConfigEntryAuthFailed("Infoplaza Platform API key rejected") from err
-        except ApiError as err:
-            raise UpdateFailed(f"Forecast unavailable: {err}") from err
-
         result = analyse(forecast, now, self.site, self.park_from, self.depart, self.threshold)
         result["updated"] = now.isoformat()
-        result["latitude"], result["longitude"] = latitude, longitude
+        result["latitude"], result["longitude"] = forecast.get("latitude"), forecast.get("longitude")
         await self._maybe_notify(now, result)
         result["last_notified"] = self.last_notified
         return result
